@@ -3,7 +3,9 @@
 
 # include <stddef.h>
 # include <stdbool.h>
-#include "raylib.h"
+# include "raylib.h"
+
+# define STEP_DURATION 0.25
 
 typedef struct {
 	size_t x;
@@ -12,11 +14,13 @@ typedef struct {
 
 typedef struct {
 	Coords  pos;
+	Coords  last_seen;
 	Vector2 start_pos;
 	Vector2 visual_pos;
 	double  move_start;
 	bool    moved;
 	bool    facing_left;
+	bool    chasing;
 } Entity;
 
 typedef struct Assets Assets;
@@ -24,6 +28,8 @@ typedef struct {
 	char **map;
 	Coords size;
 	Entity player;
+	Entity *enemies;
+	size_t enemy_count;
 	Coords exit;
 	size_t collectibles;
 	Assets *assets;
@@ -46,7 +52,7 @@ typedef enum {
 int validate_map(Game *level, char *path);
 void free_map(Game *level);
 void play_game(Game *level);
-void move_player(Game *game, int dx, int dy);
+bool move_player(Game *game, int dx, int dy);
 int test_game(void);
 
 #endif

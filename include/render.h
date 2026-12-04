@@ -9,9 +9,10 @@
 
 typedef struct Assets {
 	Texture2D floors;
-	Texture2D surground;
+	Texture2D surround;
 	Texture2D walls;
 	Texture2D player;
+	Texture2D skeleton;
 	Texture2D items;
 } Assets;
 
@@ -20,17 +21,6 @@ typedef struct {
 	Coords sprite;
 	size_t frame_count;
 } SpriteRef;
-
-typedef enum {
-	NEIGHBOR_N = 1 << 0,
-	NEIGHBOR_E = 1 << 1,
-	NEIGHBOR_S = 1 << 2,
-	NEIGHBOR_W = 1 << 3,
-	NEIGHBOR_NE = 1 << 4,
-	NEIGHBOR_SE = 1 << 5,
-	NEIGHBOR_SW = 1 << 6,
-	NEIGHBOR_NW = 1 << 7
-} NeighborMask;
 
 typedef enum {
 	TYPE_1,
@@ -42,10 +32,11 @@ typedef enum {
 # define COLLECTIBLE_SPRITE ((Coords){0, 0})
 # define EXIT_SPRITE ((Coords){3, 15})
 
-#define PLAYER_IDLE_RIGHT	(Coords){0, 0}
-#define PLAYER_IDLE_LEFT	(Coords){0, 1}
-#define PLAYER_RUN_RIGHT	(Coords){0, 2}
-#define PLAYER_RUN_LEFT		(Coords){0, 3}
+// Rows shared by the player and enemy sprite sheets
+# define ANIM_IDLE_RIGHT ((Coords){0, 0})
+# define ANIM_IDLE_LEFT ((Coords){0, 1})
+# define ANIM_RUN_RIGHT ((Coords){0, 2})
+# define ANIM_RUN_LEFT ((Coords){0, 3})
 
 # define FLOOR_DEFAULT ((Coords){10, 1})
 # define FLOOR_SOLO ((Coords){0, 3})
@@ -113,17 +104,16 @@ typedef enum {
 # define WALL_SE_NW ((Coords){0, 1})
 # define WALL_FULL ((Coords){0, 3})
 
-# define SURGROUND_VAR_1 ((Coords){12, 0})
-# define SURGROUND_VAR_2 ((Coords){12, 1})
+# define SURROUND_VAR_1 ((Coords){12, 0})
+# define SURROUND_VAR_2 ((Coords){12, 1})
 
 Assets *load_assets(void);
 void unload_assets(Assets *assets);
 void draw_game(Game *game, LevelType type);
-void draw_sprite(const SpriteRef *sprite, float x, float y, size_t frame);
 
-void init_wall_lut(const Assets *assets);
-void init_floor_lut(const Assets *assets);
+void init_tile_luts(void);
 SpriteRef lookup_wall_sprite(const Game *game, size_t x, size_t y, LevelType type);
 SpriteRef lookup_floor_sprite(const Game *game, size_t x, size_t y, LevelType type);
+SpriteRef lookup_surround_sprite(const Game *game, size_t x, size_t y);
 
 #endif
